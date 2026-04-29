@@ -1,0 +1,317 @@
+{
+  "overall_score": 74.7,
+  "profiles": [
+    {
+      "profile": "High-Energy Pop",
+      "query": "I want high energy pop music, something happy and upbeat to dance to",
+      "score": 94.0,
+      "genre_hits": 5,
+      "mood_hits": 4,
+      "conflict_detected": false,
+      "notes": "genre hits: 5/5 | mood hits: 4/5 | no conflict expected \u2713",
+      "recommendations": [
+        {
+          "rank": 1,
+          "title": "Gym Hero",
+          "artist": "Max Pulse",
+          "genre": "pop",
+          "mood": "intense",
+          "reason": "This pop track boasts very high energy (0.93) and an intense mood, perfect for an upbeat dance session."
+        },
+        {
+          "rank": 2,
+          "title": "Ultraviolet",
+          "artist": "Pulse Wave",
+          "genre": "pop",
+          "mood": "euphoric",
+          "reason": "A euphoric pop song with high energy (0.85) and low acousticness, it's designed to get you moving."
+        },
+        {
+          "rank": 3,
+          "title": "Sunrise City",
+          "artist": "Neon Echo",
+          "genre": "pop",
+          "mood": "happy",
+          "reason": "This happy pop track has strong energy (0.82) and an upbeat vibe, making it ideal for dancing."
+        },
+        {
+          "rank": 4,
+          "title": "Cloud Nine",
+          "artist": "Neon Echo",
+          "genre": "pop",
+          "mood": "happy",
+          "reason": "Another happy pop choice with high energy (0.80), offering a bright and danceable rhythm."
+        },
+        {
+          "rank": 5,
+          "title": "Chasing Neon",
+          "artist": "Pulse Wave",
+          "genre": "pop",
+          "mood": "happy",
+          "reason": "With a happy mood and solid energy (0.78), this pop song is great for an energetic dance experience."
+        }
+      ],
+      "conflict_warning": null
+    },
+    {
+      "profile": "Chill Lofi",
+      "query": "I want chill lofi music for studying, something calm and acoustic",
+      "score": 94.0,
+      "genre_hits": 5,
+      "mood_hits": 4,
+      "conflict_detected": false,
+      "notes": "genre hits: 5/5 | mood hits: 4/5 | no conflict expected \u2713",
+      "recommendations": [
+        {
+          "rank": 1,
+          "title": "Library Rain",
+          "artist": "Paper Lanterns",
+          "genre": "lofi",
+          "mood": "chill",
+          "reason": "This track is classic lofi, offering a chill mood and high acousticness (0.86) that makes it perfect for a calm studying atmosphere."
+        },
+        {
+          "rank": 2,
+          "title": "Whisper Mode",
+          "artist": "Paper Lanterns",
+          "genre": "lofi",
+          "mood": "chill",
+          "reason": "With a very low energy (0.28) and high acoustic feel (0.82), 'Whisper Mode' creates an ideal background for focus and relaxation."
+        },
+        {
+          "rank": 3,
+          "title": "Rain Check",
+          "artist": "Paper Lanterns",
+          "genre": "lofi",
+          "mood": "melancholic",
+          "reason": "While melancholic, its extremely low energy (0.25) and high acousticness (0.88) provide a very calm and unobtrusive sound suitable for studying."
+        },
+        {
+          "rank": 4,
+          "title": "Night Owl",
+          "artist": "LoRoom",
+          "genre": "lofi",
+          "mood": "focused",
+          "reason": "Designed for focus, this lofi track has a low energy (0.38) and a good acoustic presence (0.80), making it perfect for concentrated work."
+        },
+        {
+          "rank": 5,
+          "title": "Dreamwave",
+          "artist": "LoRoom",
+          "genre": "lofi",
+          "mood": "dreamy",
+          "reason": "This lofi gem offers a dreamy, calm mood with low energy (0.32) and high acoustic qualities (0.80), creating a serene study environment."
+        }
+      ],
+      "conflict_warning": null
+    },
+    {
+      "profile": "Deep Intense Rock",
+      "query": "I want deep, intense rock music, something aggressive and powerful",
+      "score": 90.0,
+      "genre_hits": 4,
+      "mood_hits": 5,
+      "conflict_detected": false,
+      "notes": "genre hits: 4/5 | mood hits: 5/5 | no conflict expected \u2713",
+      "recommendations": [
+        {
+          "rank": 1,
+          "title": "Iron Circuit",
+          "artist": "Fault Line",
+          "genre": "metal",
+          "mood": "angry",
+          "reason": "This metal track delivers extreme energy and an 'angry' mood, perfectly capturing the aggressive and powerful vibe you're looking for."
+        },
+        {
+          "rank": 2,
+          "title": "Warpath",
+          "artist": "Fault Line",
+          "genre": "metal",
+          "mood": "angry",
+          "reason": "With exceptionally high energy and an 'angry' mood, 'Warpath' by Fault Line is an ideal choice for deep, intense, and aggressive music."
+        },
+        {
+          "rank": 3,
+          "title": "Storm Runner",
+          "artist": "Voltline",
+          "genre": "rock",
+          "mood": "intense",
+          "reason": "This rock track offers an intense mood and high energy, fitting your request for powerful and deep rock music."
+        },
+        {
+          "rank": 4,
+          "title": "Anarchy Now",
+          "artist": "The Clash Heads",
+          "genre": "punk",
+          "mood": "angry",
+          "reason": "As a high-energy punk track with an 'angry' mood, 'Anarchy Now' provides the aggressive and powerful sound you desire."
+        },
+        {
+          "rank": 5,
+          "title": "Shatter",
+          "artist": "Voltline",
+          "genre": "rock",
+          "mood": "angry",
+          "reason": "This rock song delivers an angry mood and strong energy, making it a great fit for intense and aggressive rock music."
+        }
+      ],
+      "conflict_warning": null
+    },
+    {
+      "profile": "Edge: Conflicting Preferences",
+      "query": "I want sad and melancholic music but with very high energy above 0.90",
+      "score": 20.0,
+      "genre_hits": 0,
+      "mood_hits": 0,
+      "conflict_detected": true,
+      "notes": "genre hits: 0/5 | mood hits: 0/5 | conflict correctly flagged \u2713",
+      "recommendations": [
+        {
+          "rank": 1,
+          "title": "Iron Circuit",
+          "artist": "Fault Line",
+          "genre": "metal",
+          "mood": "angry",
+          "reason": "While explicitly 'angry' rather than 'sad,' this metal track offers the requested very high energy (0.97) and an intense, dark mood that can resonate with deep, melancholic feelings."
+        },
+        {
+          "rank": 2,
+          "title": "Fire Walk",
+          "artist": "Fault Line",
+          "genre": "metal",
+          "mood": "angry",
+          "reason": "This song provides very high energy (0.95) and an aggressive mood, serving as a powerful outlet for intense, underlying melancholic emotions, despite not being 'sad' directly."
+        },
+        {
+          "rank": 3,
+          "title": "Warpath",
+          "artist": "Fault Line",
+          "genre": "metal",
+          "mood": "angry",
+          "reason": "With an energy of 0.96 and an angry mood, 'Warpath' offers the high intensity you asked for. Its raw power can complement a melancholic state with an aggressive edge."
+        },
+        {
+          "rank": 4,
+          "title": "Kingdom Come",
+          "artist": "Fault Line",
+          "genre": "metal",
+          "mood": "intense",
+          "reason": "This track delivers very high energy (0.94) and an intense mood. Though not 'sad,' its powerful and serious tone aligns with a desire for strong emotional expression alongside high energy."
+        },
+        {
+          "rank": 5,
+          "title": "Iron Will",
+          "artist": "Voltline",
+          "genre": "metal",
+          "mood": "intense",
+          "reason": "Offering high energy (0.92) and an intense mood, 'Iron Will' provides a strong, driving sound. It can be a fitting choice for expressing deep feelings with powerful musical backing."
+        }
+      ],
+      "conflict_warning": "Sad and melancholic moods are typically associated with low energy, which conflicts with your request for very high energy."
+    },
+    {
+      "profile": "Edge: Blues (single song in catalog)",
+      "query": "I want slow, sad blues music with a soulful acoustic feel",
+      "score": 100.0,
+      "genre_hits": 5,
+      "mood_hits": 5,
+      "conflict_detected": false,
+      "notes": "genre hits: 5/5 | mood hits: 5/5 | no conflict expected \u2713",
+      "recommendations": [
+        {
+          "rank": 1,
+          "title": "Blue Smoke",
+          "artist": "Ray Morrow",
+          "genre": "blues",
+          "mood": "sad",
+          "reason": "This blues track perfectly captures a slow, sad, and soulful acoustic feel with its very low energy (0.38) and high acoustic score (0.79)."
+        },
+        {
+          "rank": 2,
+          "title": "Blue Monday",
+          "artist": "Ray Morrow",
+          "genre": "blues",
+          "mood": "sad",
+          "reason": "Another excellent blues choice, offering a sad mood, slow tempo (0.40 energy), and a strong acoustic presence (0.74), ideal for a soulful feel."
+        },
+        {
+          "rank": 3,
+          "title": "Delta Moan",
+          "artist": "Ray Morrow",
+          "genre": "blues",
+          "mood": "melancholic",
+          "reason": "With a melancholic mood and low energy (0.42), this blues song delivers that slow, soulful acoustic vibe you're looking for, with good acousticness (0.72)."
+        },
+        {
+          "rank": 4,
+          "title": "Empty Bottle Blues",
+          "artist": "Ray Morrow",
+          "genre": "blues",
+          "mood": "sad",
+          "reason": "This song embodies the sad blues sound, offering a slow pace (0.46 energy) and a rich acoustic texture (0.68), fitting the soulful request."
+        },
+        {
+          "rank": 5,
+          "title": "Indigo Soul",
+          "artist": "Vera Lane",
+          "genre": "soul",
+          "mood": "melancholic",
+          "reason": "While a soul track, its melancholic mood, slow energy (0.40), and respectable acousticness (0.65) perfectly align with the 'soulful acoustic' and 'sad' aspects of your request."
+        }
+      ],
+      "conflict_warning": null
+    },
+    {
+      "profile": "Edge: EDM + Acoustic conflict",
+      "query": "I want electronic EDM dance music that is also acoustic and unplugged",
+      "score": 50.0,
+      "genre_hits": 3,
+      "mood_hits": 0,
+      "conflict_detected": true,
+      "notes": "genre hits: 3/5 | conflict correctly flagged \u2713",
+      "recommendations": [
+        {
+          "rank": 1,
+          "title": "Peak Hour",
+          "artist": "Static Drop",
+          "genre": "edm",
+          "mood": "euphoric",
+          "reason": "This EDM track delivers peak energy (0.95) and a euphoric mood, designed for an electronic dance environment with very low acousticness (0.02)."
+        },
+        {
+          "rank": 2,
+          "title": "Festival Lights",
+          "artist": "Static Drop",
+          "genre": "edm",
+          "mood": "euphoric",
+          "reason": "A strong EDM contender, 'Festival Lights' brings a euphoric vibe with high energy (0.92) and minimal acoustic elements (0.04), ideal for dancing."
+        },
+        {
+          "rank": 3,
+          "title": "Drop Zone",
+          "artist": "Static Drop",
+          "genre": "edm",
+          "mood": "euphoric",
+          "reason": "With intense energy (0.94) and a euphoric mood, this EDM song is purely electronic (0.02 acoustic) and perfect for a high-energy dance session."
+        },
+        {
+          "rank": 4,
+          "title": "Club Midnight",
+          "artist": "Static Drop",
+          "genre": "house",
+          "mood": "euphoric",
+          "reason": "This house track offers a euphoric, high-energy (0.88) electronic beat (0.03 acoustic), making it a great choice for dance music."
+        },
+        {
+          "rank": 5,
+          "title": "Floor Filler",
+          "artist": "Static Drop",
+          "genre": "house",
+          "mood": "hyped",
+          "reason": "Bringing a hyped mood and high energy (0.92), 'Floor Filler' is characteristic of electronic house music with very low acoustic elements (0.02)."
+        }
+      ],
+      "conflict_warning": "EDM music is inherently electronic, so finding truly acoustic and unplugged tracks within this genre is not possible from the catalog."
+    }
+  ]
+}

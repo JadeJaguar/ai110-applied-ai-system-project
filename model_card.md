@@ -1,71 +1,87 @@
-# 🎧 Model Card: Music Recommender Simulation
+# Model Card: VibeFinder 2.0
 
 ## 1. Model Name
 
-VibeFinder 1.0
+VibeFinder 2.0
+![UI](assets/chat_interface.png)
 
 ---
 
 ## 2. Intended Use
 
-This system is built for classroom exploration. It takes a user taste profile and suggests songs from a small catalog that match what the user says they want. It is designed to show how a basic content-based recommender works, not to serve real users on a real platform. It assumes the user already knows their preferred genre, mood, energy level, and whether they like acoustic or produced sound.
+This system is built as a final project for an AI engineering course. It is a conversational music recommender that takes a natural language description of what someone wants to hear and returns 5 song recommendations from a catalog of 100 songs. It is designed to show how RAG (Retrieval Augmented Generation) and an agentic workflow can be combined to build something more useful than a hardcoded rule-based system. It is not meant for real-world deployment or large-scale use.
 
 ---
 
-## 3. How the Model Works
+## 3. How It Works
 
-Every song in the catalog gets a score based on how well it matches the user profile. Genre match is worth the most points because it is the strongest signal. Mood match is worth a bit less. Energy uses a sliding scale so songs that are closer to the user's preferred energy level score higher, not just the loudest or quietest ones. Acoustic preference is a simple yes or no check. The scores all add up and the top five songs win. No song is ever excluded entirely, it just scores lower if it does not match.
+The user types what they want in plain language. The system loads the full 100-song catalog from a CSV file and formats it as a text table. That table gets passed to Gemini 2.5 Flash along with the user's message and a set of instructions. Gemini reads the catalog and picks the 5 best matching songs, writes a reason for each one, and flags it if the request has conflicting preferences. The response comes back as JSON and gets parsed and displayed in the Streamlit interface.
+
+The conversation is multi-turn. Each message and response gets stored in memory and sent along with the next request so the AI can refine its picks based on follow-up feedback.
 
 ---
 
 ## 4. Data
 
-The catalog has 20 songs stored in a CSV file. Each song has a title, artist, genre, mood, energy level, tempo, valence, danceability, and acousticness. The original starter file had 10 songs covering pop, lofi, rock, ambient, jazz, synthwave, and indie pop. We added 10 more to cover hip-hop, r&b, classical, metal, country, soul, edm, folk, latin, and blues. The catalog now has 17 genres and 16 moods. The big limit is that most genres only have one song, which means users who like underrepresented genres get thin results.
+The catalog has 100 songs stored in `data/songs.csv`. Each song has 10 fields: id, title, artist, genre, mood, energy, tempo bpm, valence, danceability, and acousticness. Energy and acousticness are numbers between 0.0 and 1.0. The catalog covers 24 genres including pop, lofi, rock, jazz, hip-hop, metal, edm, blues, folk, soul, reggae, punk, bossa nova, gospel, house, trap, flamenco, and more. Most genres have 3 to 5 songs. The catalog was created manually for this project by one person which means the genre and mood labels reflect one person's perspective on what those words mean.
 
 ---
 
 ## 5. Strengths
 
-The system works best when the user profile lines up with a well-represented genre. Lofi and pop listeners get the most genuine recommendations because those genres have two or three songs each. The scoring is fully transparent since every result comes with a plain-language explanation of exactly why it ranked where it did. The energy proximity formula works well for separating songs within the same genre, for example it correctly ranks Midnight Coding above Library Rain for a user who wants energy around 0.40 because Midnight Coding is slightly closer.
+The biggest improvement over VibeFinder 1.0 is that the system understands language. The old system scored zero if you typed "relaxed" when the song was tagged "chill". This system correctly treats them as the same. The model also detects when a request does not make sense, for example asking for sad music with very high energy, and warns the user instead of just returning confusing results. The multi-turn chat means users can refine results without starting over which feels much more natural than filling out a form.
+
+The eval harness showed genre accuracy of 94 out of 100 on the pop and lofi profiles, with all 5 recommendations matching the expected genre in both cases.
 
 ---
 
 ## 6. Limitations and Bias
 
-The biggest weakness is that the catalog is not spread evenly across genres. Lofi and pop each have two or three songs, but genres like blues, metal, rock, and folk only have one song each. That means a blues listener gets one real recommendation and four filler songs that just happen to have similar energy levels. The system does not know the difference between a genuine match and a coincidental numeric match, so it serves those filler results with the same confidence as the real one. If this were a real product, users who like underrepresented genres would get a noticeably worse experience than users who like pop or lofi, which is a form of bias even if it was not intentional.
+The catalog was written by one person so it reflects one person's taste and labeling choices. Genres like pop and lofi have more songs than reggae or bossa nova so users who like underrepresented genres still get thinner results. The model tries to reason across related genres but it cannot recommend songs that are not in the catalog.
+
+The system only works well in English. If you describe your preferences using slang or in another language the results will be worse. There is also no cultural awareness so the model treats all genres as just labels without understanding their history or meaning.
+
+The model is also a black box. When it gives a reason for recommending a song, that reason is generated at the same time as the pick. It is possible the reason sounds right but does not actually reflect the song's attributes. The original VibeFinder 1.0 was fully auditable because every score came from visible math. This system is not.
+
+The free tier of Gemini 2.5 Flash allows 20 requests per day. Running the full 6-profile evaluation harness in one session used up most of that quota which meant some profiles could not be tested.
 
 ---
 
 ## 7. Evaluation
 
-We tested six user profiles. Three were standard: High-Energy Pop, Chill Lofi, and Deep Intense Rock. Three were edge cases: a user with conflicting preferences (high energy but sad soul music), a user whose favorite genre only has one song in the catalog (blues), and a user who wants EDM but also likes acoustic sound.
+The automated evaluation harness runs 6 test profiles and scores each one out of 100. Genre accuracy is worth 50 points, mood alignment is worth 30 points, and correct handling of conflict detection is worth 20 points.
 
-The standard profiles mostly worked as expected. Chill Lofi and High-Energy Pop both surfaced the right songs at the top. The rock profile surprised us because after Storm Runner at number one, the next four results were hip-hop, EDM, and metal picked purely by energy level. A real rock fan would skip all of them.
+Results vary across runs because the free-tier Gemini API has a daily request limit, profiles that hit a 503 (server overload) or 429 (rate limit) error score 0 for that run even if the system logic is correct. The table below reflects the most recent run:
 
-The conflicting preferences profile was the most revealing. The system did not notice that high energy and sad soul music basically do not go together. It just kept scoring and returned high-energy songs from other genres as if that was a reasonable answer.
+| Profile | Score | Notes |
+|---|---|---|
+| High-Energy Pop | 94/100 | 5/5 genre hits, 4/5 mood hits |
+| Chill Lofi | 94/100 | 5/5 genre hits, 4/5 mood hits |
+| Deep Intense Rock | 90/100 | 4/5 genre hits, 5/5 mood hits |
+| Conflicting Preferences | 20/100 | conflict correctly flagged, 0 genre and mood hits expected |
+| Blues | 100/100 | 5/5 genre hits, 5/5 mood hits |
+| EDM and Acoustic conflict | 50/100 | conflict correctly flagged, 3/5 genre hits |
 
-We also ran a weight shift experiment where we halved the genre points and doubled the energy points. The top results stayed the same but the scores below number one got much closer together, which showed that weakening genre lets wrong-genre songs creep toward the top.
+Overall score: 74.7/100
+
+All 6 profiles completed in the most recent run. The Conflicting Preferences profile scored 20/100 by design because the 20 points come from the conflict being correctly detected. When preferences cancel each other out there are no correct songs to return so the score for genre and mood hits is expected to be 0. The report.json file may show different scores across runs because earlier runs hit the free tier rate limit before all profiles could finish.
 
 ---
 
 ## 8. Future Work
 
-First, the catalog needs more songs per genre. Right now most genres have one song which makes the bottom of every recommendation list feel random. Adding five to ten songs per genre would make a noticeable difference in result quality.
+The most useful next step would be expanding the catalog. 100 songs is a big improvement over 20 but most genres still only have 3 to 5 songs. Getting to 10 or more per genre would make the recommendations feel much more varied and surprising.
 
-Second, mood matching should give partial credit for similar moods. Right now chill and relaxed score zero against each other even though they feel almost identical. A simple lookup table of related moods would fix this.
+The system could also support other languages. Right now it is English only. Adding a translation step before the query gets sent to Gemini would make it accessible to more people.
 
-Third, the system should detect when a user profile has conflicting preferences and either warn the user or ask which preference matters more before generating results.
+A paid API tier would remove the 20 requests per day limit and make the evaluation harness able to run all 6 profiles in a single session.
 
 ---
 
 ## 9. Personal Reflection
 
-The biggest learning moment was running the weight shift experiment. Halving the genre points and doubling the energy points kept the number one result the same but compressed all the scores below it until wrong-genre songs were nearly tied with correct ones. That one change made it really clear that the weights are not just decoration, they are the actual opinion the system has about what matters. Changing them changes the personality of the recommender completely.
+Building VibeFinder 2.0 showed me that the AI reasoning part is often not the hardest part. The model understood music preferences well from the very first successful call. The hard part was getting that first successful call to happen. Three different error types came up before the system connected properly. A quota error with limit 0, a model not found error, and an invalid argument error for an unsupported field. None of those were about the model being wrong. They were all infrastructure problems.
 
-Using AI tools helped a lot for getting started quickly and for thinking through edge cases that would have taken longer to spot manually. The adversarial profiles like the conflicting soul plus high energy user were suggested during the design phase and turned out to be the most useful tests. The one place where double checking mattered most was the scoring math. When the weight experiment ran, it was worth verifying by hand that the new max still added up to 5.0 before trusting the output, because a formula change that silently breaks the scale would make all the scores meaningless.
+The part that surprised me most was how much the catalog size affected the scores. Going from 20 songs to 100 songs changed the evaluation scores from 0 to 94 out of 100 for two profiles. The AI did not change. The data did. That showed me that in a RAG system the data you give the model matters just as much as which model you pick.
 
-The most surprising thing was how much the results can feel right even though the system has no idea what music actually sounds like. It just knows that Midnight Coding has a number called energy equal to 0.42 and the user wants 0.40, so the gap is small. It does not know the song is calm and textured and good for studying. But because those attributes happen to be captured in the numbers, the recommendation lands correctly anyway. It feels intelligent but it is really just arithmetic on well-chosen features.
-
-If this project continued the first thing to try would be partial mood matching using a small lookup table of related moods. Chill and relaxed scoring the same as chill and metal feels wrong and would be a quick fix with a noticeable improvement in result quality for a lot of user types.
-
----
+Writing the unit tests also caught a real bug before any user saw it. The parser was returning a list instead of a dict in one edge case which would have crashed the app silently. That made testing feel useful instead of just being a checkbox item.

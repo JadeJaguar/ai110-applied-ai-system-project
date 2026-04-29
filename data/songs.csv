@@ -19,3 +19,83 @@ id,title,artist,genre,mood,energy,tempo_bpm,valence,danceability,acousticness
 18,Lantern Drift,The Pines,folk,dreamy,0.33,82,0.66,0.44,0.91
 19,Sol y Mar,Cayo Libre,latin,uplifting,0.79,105,0.90,0.87,0.28
 20,Empty Bottle Blues,Ray Morrow,blues,sad,0.46,68,0.24,0.51,0.68
+21,Chasing Neon,Pulse Wave,pop,happy,0.78,122,0.82,0.83,0.12
+22,Broken Signal,The Static,rock,moody,0.70,118,0.38,0.65,0.15
+23,Midnight Rain,Velvet Echo,r&b,romantic,0.48,82,0.72,0.66,0.42
+24,Deep Cuts,Bassline Crew,hip-hop,moody,0.72,90,0.45,0.82,0.10
+25,Golden Hour,June Fields,country,happy,0.62,100,0.78,0.71,0.82
+26,Neon Cathedral,Drift Protocol,synthwave,intense,0.85,128,0.52,0.80,0.08
+27,Rainy Window,The Pines,folk,melancholic,0.28,70,0.38,0.35,0.94
+28,Festival Lights,Static Drop,edm,euphoric,0.92,132,0.90,0.92,0.04
+29,Ember Glow,Vera Lane,soul,nostalgic,0.50,76,0.65,0.58,0.55
+30,Blue Smoke,Ray Morrow,blues,sad,0.38,62,0.28,0.44,0.79
+31,Cascades,Ivory Keys,classical,peaceful,0.18,48,0.80,0.18,0.99
+32,Fire Walk,Fault Line,metal,angry,0.95,172,0.18,0.58,0.06
+33,Sunday Jazz,Slow Stereo,jazz,relaxed,0.32,88,0.74,0.52,0.91
+34,Wandering Star,Cayo Libre,latin,uplifting,0.75,110,0.88,0.84,0.32
+35,Pixel Dreams,LoRoom,lofi,dreamy,0.30,74,0.62,0.55,0.76
+36,Stellar Drift,Orbit Bloom,ambient,peaceful,0.20,55,0.70,0.30,0.88
+37,Shatter,Voltline,rock,angry,0.88,145,0.35,0.68,0.08
+38,Cloud Nine,Neon Echo,pop,happy,0.80,120,0.87,0.85,0.15
+39,Late Night Drive,Indigo Parade,indie pop,moody,0.58,108,0.44,0.68,0.28
+40,Rhythm Section,DJ Apex,hip-hop,hyped,0.84,98,0.68,0.88,0.06
+41,Island Time,Cayo Libre,reggae,relaxed,0.55,82,0.76,0.72,0.45
+42,Anarchy Now,The Clash Heads,punk,angry,0.90,162,0.42,0.74,0.05
+43,Bossa Nova Beach,Slow Stereo,bossa nova,romantic,0.35,92,0.82,0.68,0.87
+44,Gospel Truth,Vera Lane,gospel,uplifting,0.65,95,0.86,0.70,0.62
+45,Acid House,Static Drop,house,euphoric,0.90,130,0.82,0.91,0.03
+46,Glass Piano,Ivory Keys,classical,melancholic,0.25,58,0.42,0.22,0.97
+47,Echo Chamber,Drift Protocol,synthwave,dreamy,0.62,112,0.58,0.72,0.12
+48,Heartland,June Hollow,country,nostalgic,0.48,92,0.72,0.64,0.88
+49,Street King,Bassline Crew,trap,hyped,0.86,142,0.55,0.85,0.04
+50,Smooth Operator,Sable and Co,jazz,romantic,0.42,85,0.78,0.60,0.68
+51,Desert Wind,Paper Lanterns,ambient,peaceful,0.22,58,0.66,0.28,0.84
+52,Kingdom Come,Fault Line,metal,intense,0.94,165,0.30,0.60,0.05
+53,Flamenco Fire,Sol Viejo,flamenco,intense,0.80,130,0.72,0.82,0.70
+54,Night Owl,LoRoom,lofi,focused,0.38,76,0.55,0.58,0.80
+55,Summer Crush,Pulse Wave,pop,happy,0.76,116,0.90,0.88,0.18
+56,Indigo Soul,Vera Lane,soul,melancholic,0.40,68,0.35,0.50,0.65
+57,Street King II,DJ Apex,hip-hop,hyped,0.88,100,0.74,0.90,0.07
+58,Monsoon,Voltline,rock,intense,0.86,138,0.42,0.70,0.12
+59,Celestial,Orbit Bloom,ambient,dreamy,0.18,52,0.72,0.25,0.92
+60,Two-Step,June Hollow,country,happy,0.66,108,0.82,0.78,0.76
+61,Polaroid Summer,Pulse Wave,pop,nostalgic,0.68,114,0.74,0.77,0.20
+62,Whisper Mode,Paper Lanterns,lofi,chill,0.28,68,0.58,0.50,0.82
+63,Voltage,The Static,rock,hyped,0.84,140,0.55,0.72,0.10
+64,Void Walker,Orbit Bloom,ambient,moody,0.25,58,0.30,0.22,0.86
+65,Late Set,Slow Stereo,jazz,moody,0.45,95,0.48,0.60,0.78
+66,Retro Grid,Drift Protocol,synthwave,nostalgic,0.72,118,0.60,0.76,0.10
+67,Wildflower,Indigo Parade,indie pop,happy,0.72,116,0.85,0.80,0.40
+68,Bounce Back,Bassline Crew,hip-hop,uplifting,0.80,94,0.76,0.86,0.08
+69,Slow Burn,Sable and Co,r&b,moody,0.42,78,0.38,0.60,0.38
+70,Nocturne No 3,Ivory Keys,classical,melancholic,0.20,50,0.35,0.15,0.98
+71,Warpath,Fault Line,metal,angry,0.96,175,0.15,0.52,0.03
+72,Porch Light,June Hollow,country,peaceful,0.40,85,0.72,0.58,0.90
+73,Church of Soul,Vera Lane,soul,uplifting,0.62,88,0.80,0.68,0.52
+74,Drop Zone,Static Drop,edm,euphoric,0.94,138,0.85,0.93,0.02
+75,Mountain Road,The Pines,folk,peaceful,0.25,72,0.70,0.38,0.95
+76,Delta Moan,Ray Morrow,blues,melancholic,0.42,65,0.22,0.46,0.72
+77,Carnaval,Cayo Libre,latin,euphoric,0.88,118,0.92,0.90,0.20
+78,Roots Rock,The Static,rock,nostalgic,0.58,108,0.62,0.65,0.35
+79,Dreamwave,LoRoom,lofi,dreamy,0.32,72,0.60,0.52,0.80
+80,After Hours,Neon Echo,synthwave,moody,0.70,108,0.42,0.74,0.14
+81,Floor Filler,Static Drop,house,hyped,0.92,128,0.78,0.94,0.02
+82,Roughneck,The Clash Heads,punk,angry,0.88,158,0.38,0.72,0.06
+83,Serenade,Slow Stereo,bossa nova,peaceful,0.30,88,0.80,0.64,0.92
+84,Hallelujah Road,Vera Lane,gospel,uplifting,0.72,98,0.90,0.74,0.58
+85,4AM Rave,Bassline Crew,trap,intense,0.88,145,0.48,0.82,0.05
+86,Tango Oscuro,Sol Viejo,flamenco,romantic,0.68,122,0.58,0.78,0.72
+87,Slow Motion,DJ Apex,hip-hop,romantic,0.52,82,0.70,0.72,0.18
+88,Sunday Service,Ivory Keys,classical,peaceful,0.15,44,0.82,0.12,0.99
+89,Island Breeze,Cayo Libre,reggae,happy,0.60,85,0.84,0.78,0.50
+90,Amber Skies,June Fields,country,nostalgic,0.55,94,0.70,0.66,0.85
+91,Ultraviolet,Pulse Wave,pop,euphoric,0.85,126,0.88,0.86,0.10
+92,Midnight Stroll,Indigo Parade,indie pop,dreamy,0.45,102,0.62,0.65,0.45
+93,Iron Will,Voltline,metal,intense,0.92,160,0.28,0.58,0.05
+94,Rain Check,Paper Lanterns,lofi,melancholic,0.25,70,0.38,0.48,0.88
+95,Club Midnight,Static Drop,house,euphoric,0.88,126,0.80,0.92,0.03
+96,Smoke and Mirrors,Sable and Co,r&b,moody,0.52,86,0.42,0.66,0.28
+97,Front Porch,The Pines,folk,nostalgic,0.28,76,0.68,0.40,0.92
+98,Soul Kitchen,Vera Lane,soul,happy,0.68,92,0.82,0.76,0.48
+99,Blue Monday,Ray Morrow,blues,sad,0.40,66,0.20,0.42,0.74
+100,Neon Fever,Drift Protocol,synthwave,euphoric,0.88,132,0.72,0.84,0.06
